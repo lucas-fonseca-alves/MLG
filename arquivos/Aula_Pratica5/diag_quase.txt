@@ -1,0 +1,50 @@
+#------------------------------------------------------------#
+# Para rodar este programa  deixe no objeto   fit.model a
+# saida do  ajuste  do modelo de quase-verossimilhanca.  
+# Deixe  os dados disponiveis  atraves do comando 
+# attach(...). Depois use o comando source(...) no S-Plus ou R
+# para  executar o programa. A sequencia de comandos eh a
+# seguinte:
+#
+#        > fit.model <- ajuste
+#        > attach(dados)
+#        > source("diag_quase")
+#
+# A saida tera dois graficos: de pontos influentes  e  
+# de residuo de Pearson. Para identificar os pontos
+# que  mais  se destacam usar o comando identify(...). 
+# Se por exemplo se destacam tres pontos no 
+# plot(fitt(fit.model),h,...), apos esse comando coloque
+#     
+#        > identify(fitted(fit.model),h,n=3)
+#
+# O mesmo pode ser feito no outro grafico. No grafico de 
+# residuos foram colocados os limites ylim=c(a-1,b+1), em que
+# a eh o menor valor e b o maior valor para o residuo.
+#------------------------------------------------------------#
+par(mfrow=c(1,2))
+X <- model.matrix(fit.model)
+n <- nrow(X)
+p <- ncol(X)
+w <- fit.model$weights
+W <- diag(w)
+H <- solve(t(X)%*%W%*%X)
+H <- sqrt(W)%*%X%*%H%*%t(X)%*%sqrt(W)
+h <- diag(H)
+sigma2 <- summary(fit.model)$dispersion
+ts <- resid(fit.model,type="pearson")/sqrt(sigma2)
+di <- (h/((1-h)*2))*(ts^2)
+a <- min(ts)
+b <- max(ts)
+#
+plot(di,xlab="Indice", ylab="Distancia de Cook",
+pch=16)
+#identify(di, n=2)
+#
+plot(predict(fit.model), ts,xlab="Preditor Linear", ylab="Residuo de Pearson",
+ylim=c(a-1,b+1), pch=16)
+abline(2,0,lty=2)
+abline(-2,0,lty=2)
+#identify(fitted(fit.model), ts, n=1)
+#------------------------------------------------------------#
+

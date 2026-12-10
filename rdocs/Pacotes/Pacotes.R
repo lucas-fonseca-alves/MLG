@@ -11,7 +11,7 @@ library(tidyverse)
 library(psych)
 library(ggcorrplot)
 library(patchwork) #Usado para colocar os gráficos em grid
-
+library(rstatix)
 
 
 #Para os modelos de MLG
@@ -19,6 +19,8 @@ library(MASS)
 library(glmtoolbox)#envelopes
 library(alr4)
 library(statmod)
+library(gamlss)
+library(gnm)
 
 #Função de mudança relativa:
 # Calculo da mudança relativa
